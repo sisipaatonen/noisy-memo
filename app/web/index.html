@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Noisy Memo</title>
+<style>
+  :root {
+    --bg: #0f1115; --panel: #171a21; --panel-2: #1d212b;
+    --text: #e7e9ee; --muted: #8b93a3; --accent: #6ea8fe; --line: #272c38;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: var(--bg); color: var(--text);
+    font: 15px/1.5 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    display: flex; flex-direction: column;
+  }
+  header {
+    position: sticky; top: 0; z-index: 2;
+    background: var(--panel); border-bottom: 1px solid var(--line);
+    padding: 10px 16px;
+  }
+  .top { display: flex; align-items: center; gap: 12px; }
+  .brand { font-weight: 700; letter-spacing: .2px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: #d9534f; flex: 0 0 auto; }
+  .dot.on { background: #4cae4c; }
+  .status { color: var(--muted); font-size: 13px; flex: 1; min-width: 0;
+            overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  button {
+    background: var(--panel-2); color: var(--text); border: 1px solid var(--line);
+    border-radius: 7px; padding: 6px 12px; cursor: pointer; font-size: 13px;
+  }
+  button:hover { border-color: var(--accent); }
+  .disclosure {
+    margin-top: 8px; font-size: 12.5px; color: #f0c674;
+    background: #2a2410; border: 1px solid #4a3f17; border-radius: 7px;
+    padding: 6px 10px;
+  }
+  .heard { margin-top: 6px; font-size: 12.5px; color: var(--muted); font-style: italic;
+           min-height: 1.2em; display: -webkit-box; -webkit-box-orient: vertical;
+           -webkit-line-clamp: 3; overflow: hidden; }
+  main { flex: 1; overflow-y: auto; padding: 14px 16px 28px; }
+  .empty { color: var(--muted); text-align: center; margin-top: 18vh; font-size: 14px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent);
+    border-radius: 9px; padding: 11px 13px; margin: 0 auto 10px; max-width: 760px;
+    animation: fade .25s ease;
+  }
+  @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; } }
+  .card.assist { border-left-color: #f0c674; background: #1e1b12; }
+  .card .tag { font-size: 11px; font-weight: 700; letter-spacing: .4px;
+               text-transform: uppercase; color: #f0c674; margin-bottom: 5px; }
+  .card .text { white-space: pre-wrap; }
+  .card .meta { margin-top: 7px; display: flex; gap: 10px; align-items: center;
+                font-size: 12px; color: var(--muted); }
+  .src { color: var(--accent); font-weight: 600; }
+  .score { margin-left: auto; background: var(--panel-2); border: 1px solid var(--line);
+           border-radius: 20px; padding: 1px 8px; }
+</style>
+</head>
+<body>
+  <header>
+    <div class="top">
+      <span class="dot" id="dot"></span>
+      <span class="brand">Noisy&nbsp;Memo</span>
+      <span class="status" id="status">connecting…</span>
+      <button id="clear">Clear</button>
+    </div>
+    <div class="disclosure">
+      Reminder: tell participants an AI assistant is transcribing this call to help
+      you answer — nothing is recorded or stored.
+    </div>
+    <div class="heard" id="heard"></div>
+  </header>
+  <main id="memo">
+    <div class="empty" id="empty">Waiting for the conversation… relevant notes will appear here.</div>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

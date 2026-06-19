@@ -1,0 +1,21 @@
+[project]
+name = "noisy-memo"
+version = "0.2.0"
+description = "Local, ephemeral real-time meeting assistant (v1 + v2 LLM assist)"
+requires-python = ">=3.10"
+dependencies = [
+    "faster-whisper>=1.0",
+    "numpy>=1.24",
+    "fastembed>=0.3",
+    "pypdf>=4.0",
+    "python-docx>=1.1",
+    "beautifulsoup4>=4.12",
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.27",
+    "webrtcvad-wheels>=2.0",
+    "requests>=2.31",
+    "trafilatura>=2.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
